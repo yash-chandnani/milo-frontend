@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface text-ink font-body antialiased; }
+  ::selection { @apply bg-lime text-on-lime; }
+  :focus-visible { outline: 2px solid #91c400; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* Material Symbols icon font (loaded in layout.js) */
+  .icon {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+    text-transform: none; display: inline-block; white-space: nowrap; direction: ltr;
+    -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    width: 1em; height: 1em; overflow: hidden; vertical-align: middle; flex-shrink: 0;
+  }
+  .icon-fill { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+
+  .wrap { @apply max-w-7xl mx-auto px-page-margin; }
+  .label-mono { @apply font-mono text-label-sm uppercase; }
+
+  /* Form controls */
+  .input {
+    @apply w-full rounded border border-outline bg-surface px-3.5 py-3 text-body-md text-ink placeholder:text-text-soft
+      transition-colors duration-state focus:border-ink focus:bg-white focus:ring-0;
+  }
+  .input-dark { @apply bg-ink-soft border-ink-muted text-white placeholder:text-text-soft focus:bg-ink-soft focus:border-lime; }
+
+  .card { @apply bg-surface-card border border-outline rounded-md; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Auth screen animations ---------- */
+@keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.85; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes dashFlow { to { stroke-dashoffset: -48; } }
+@keyframes chargeSweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+@keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes panelEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@layer utilities {
+  .animate-pulse-ring { animation: pulseRing 2.4s cubic-bezier(0.2, 0, 0, 1) infinite; }
+  .animate-dash-flow { stroke-dasharray: 6 6; animation: dashFlow 1.8s linear infinite; }
+  .animate-charge-sweep { animation: chargeSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .animate-float-card { animation: floatCard 5s ease-in-out infinite; }
+  .animate-panel-enter { animation: panelEnter 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .auth-grid-bg {
+    background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring, .animate-dash-flow, .animate-charge-sweep, .animate-float-card, .animate-panel-enter { animation: none !important; }
+}
+
+/* Leaflet price markers: no default white box */
+.milo-marker { background: transparent; border: 0; }
+.leaflet-container { font-family: Inter, system-ui, sans-serif; }

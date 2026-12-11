@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 250 620 230" role="img" aria-label="MILO – Meet. Link. Go.">
+  
+  <g transform="translate(0 0)">
+    <g fill="none" stroke="#A4F51B" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+      <!-- M -->
+      <path d="M95 380 C125 330 145 288 172 288 C195 288 205 343 232 343 C259 343 269 288 292 288 C320 288 336 306 336 335 L336 380"/>
+      <!-- I -->
+      <path d="M385 288 V380"/>
+      <!-- L -->
+      <path d="M439 288 V380 H485"/>
+      <!-- O -->
+      <ellipse cx="574" cy="335" rx="49" ry="47"/>
+    </g>
+    <text x="366" y="450" text-anchor="middle" font-family="Montserrat, 'Poppins', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="10" fill="#2B2B33">MEET. LINK. GO.</text>
+  </g>
+</svg>
