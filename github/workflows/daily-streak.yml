@@ -1,0 +1,81 @@
+
+name: GitHub Daily Streak
+
+on:
+  schedule:
+    # Every day at 9:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-activity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate daily challenge
+        run: |
+          DATE=$(TZ=Asia/Kolkata date +%Y-%m-%d)
+          DAY=$(TZ=Asia/Kolkata date +%j)
+
+          mkdir -p daily
+
+          CHALLENGES=(
+            "Implement a JavaScript debounce function"
+            "Solve the Two Sum problem"
+            "Build a reusable React search component"
+            "Create Express request logging middleware"
+            "Practice MongoDB aggregation"
+            "Write SQL queries using JOIN"
+            "Implement a JavaScript deep clone"
+            "Understand JavaScript Promise.all"
+            "Build a React custom hook"
+            "Create a paginated REST API"
+            "Practice JavaScript closures"
+            "Explore Node.js event loop"
+            "Write a SQL subquery"
+            "Solve a string manipulation problem"
+          )
+
+          INDEX=$(( (10#$DAY - 1) % ${#CHALLENGES[@]} ))
+          TASK="${CHALLENGES[$INDEX]}"
+
+          FILE="daily/$DATE.md"
+
+          if [ ! -f "$FILE" ]; then
+            cat > "$FILE" <<EOF
+          # Daily Developer Challenge
+
+          Date: $DATE
+
+          ## Today's challenge
+          $TASK
+
+          ## Status
+          Generated automatically - Not yet solved.
+
+          ## Learning notes
+          To be completed during a coding session.
+          EOF
+          fi
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add daily/
+
+          if git diff --cached --quiet; then
+            echo "No new activity to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: daily coding challenge"
+          git push
